@@ -1,6 +1,6 @@
 package org.skypro.skyshop.model.article;
 
-import org.skypro.skyshop.model.searchable.Searchable;
+import org.skypro.skyshop.model.search.Searchable;
 
 import java.util.Objects;
 import java.util.UUID;

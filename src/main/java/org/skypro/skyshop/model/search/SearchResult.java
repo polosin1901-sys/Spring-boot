@@ -1,6 +1,4 @@
-package org.skypro.skyshop.model;
-
-import org.skypro.skyshop.model.searchable.Searchable;
+package org.skypro.skyshop.model.search;
 
 public class SearchResult {
     final String id;

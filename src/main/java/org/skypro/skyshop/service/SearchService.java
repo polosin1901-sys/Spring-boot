@@ -1,6 +1,6 @@
 package org.skypro.skyshop.service;
 
-import org.skypro.skyshop.model.SearchResult;
+import org.skypro.skyshop.model.search.SearchResult;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
@@ -16,7 +16,7 @@ public class SearchService {
 
     public Collection<SearchResult> search(String string) {
         return storageService.getAllProductsAndArticles().stream()
-                .filter(searchable -> searchable.getName().toLowerCase().contains(string))
+                .filter(searchable -> searchable.searchTerm().toLowerCase().contains(string.toLowerCase()))
                 .map(SearchResult::fromSearchable)
                 .collect(Collectors.toList());
     }

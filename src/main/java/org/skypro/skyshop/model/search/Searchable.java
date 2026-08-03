@@ -1,4 +1,4 @@
-package org.skypro.skyshop.model.searchable;
+package org.skypro.skyshop.model.search;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
