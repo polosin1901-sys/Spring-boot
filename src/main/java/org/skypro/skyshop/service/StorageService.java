@@ -37,6 +37,10 @@ public class StorageService {
         return allProductsAndArticles;
     }
 
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(productMap.get(id));
+    }
+
     private void initializeTestData() {
         Product product1 = new SimpleProduct("Яблоко", 10, UUID.randomUUID());
         Product product2 = new DiscountedProduct("Банан", 45, 15, UUID.randomUUID());

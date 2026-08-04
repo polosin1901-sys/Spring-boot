@@ -1,0 +1,15 @@
+package org.skypro.skyshop.backet;
+
+import java.util.List;
+
+public final class UserBasket {
+    final List<BasketItem> basketItem;
+    final int total;
+
+    public UserBasket(List<BasketItem> basketItem) {
+        this.basketItem = basketItem;
+        this.total = basketItem.stream()
+                .mapToInt(i -> i.product.getPrice() * i.amountOfProducts)
+                .sum();
+    }
+}

@@ -1,0 +1,45 @@
+package org.skypro.skyshop.service;
+
+import org.skypro.skyshop.backet.BasketItem;
+import org.skypro.skyshop.backet.UserBasket;
+import org.skypro.skyshop.model.product.Product;
+import org.skypro.skyshop.backet.ProductBasket;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+
+@Service
+public class BasketService {
+
+    private final ProductBasket productBasket;
+    private final StorageService storageService;
+
+    public BasketService(ProductBasket productBasket, StorageService storageService) {
+        this.productBasket = productBasket;
+        this.storageService = storageService;
+    }
+
+    public void checkProductsId(UUID id) {
+        Optional<Product> products = storageService.getProductById(id);
+        products.orElseThrow(() -> new IllegalArgumentException("Нет продукта в хранилище"));
+        productBasket.addProduct(id);
+    }
+
+    public UserBasket getUserBasket() {
+        Map<UUID, Integer> basketMap = productBasket.getBasket();
+        List<BasketItem> list = basketMap.entrySet().stream()
+                .map(entry -> {
+                    Product product = storageService.getProductById(entry.getKey())
+                            .orElseThrow(() -> new IllegalArgumentException("Нет продукта"));
+                    return new BasketItem(product, entry.getValue());
+                })
+                .collect(Collectors.toList());
+        return new UserBasket(list);
+    }
+
+}
