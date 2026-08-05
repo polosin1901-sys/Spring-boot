@@ -1,4 +1,4 @@
-package org.skypro.skyshop.backet;
+package org.skypro.skyshop.model.basket;
 
 import java.util.List;
 

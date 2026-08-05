@@ -1,9 +1,9 @@
 package org.skypro.skyshop.service;
 
-import org.skypro.skyshop.backet.BasketItem;
-import org.skypro.skyshop.backet.UserBasket;
+import org.skypro.skyshop.model.basket.BasketItem;
+import org.skypro.skyshop.model.basket.UserBasket;
 import org.skypro.skyshop.model.product.Product;
-import org.skypro.skyshop.backet.ProductBasket;
+import org.skypro.skyshop.model.basket.ProductBasket;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
