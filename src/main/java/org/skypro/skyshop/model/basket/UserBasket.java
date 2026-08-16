@@ -12,4 +12,12 @@ public final class UserBasket {
                 .mapToInt(i -> i.product.getPrice() * i.amountOfProducts)
                 .sum();
     }
+
+    public List<BasketItem> getBasketItem() {
+        return basketItem;
+    }
+
+    public int getTotal() {
+        return total;
+    }
 }
